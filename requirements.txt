@@ -1,0 +1,10 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+Flask-Migrate
+PyMySQL
+python-dotenv
+email-validator
+requests==2.34.2
