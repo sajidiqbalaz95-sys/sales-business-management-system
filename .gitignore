@@ -1,0 +1,32 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+backups/
+*.sql
+*.bak*
+*.before_*
+.pytest_cache/
+
+# Local editor and backup files
+.vscode/
+payment_backup/
+project_review/
+*_diagnosis.py
+*_login_test.py
+*_before_*.py
+*_backup/
+project_files.txt
+payment_inspection.txt
+
+# Temporary update scripts
+update_*.py
+
+# Backup and old versions
+*backup*
+*_before_*
+*.circle_backup
+*.wave_backup

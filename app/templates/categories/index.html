@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Sales Manager</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/categories.css') }}">
+</head>
+
+<body class="category-page">
+
+<div class="container-fluid">
+    <div class="row">
+
+        {% include 'partials/sidebar.html' %}
+
+        <main class="col-md-10 main-content category-main">
+
+            <!-- Page Heading -->
+            <div class="category-heading">
+                <div>
+                    <span class="category-eyebrow">INVENTORY MANAGEMENT</span>
+                    <h2>Categories</h2>
+                    <p>Organize and manage your product categories.</p>
+                </div>
+
+                <a href="{{ url_for('categories.add') }}" class="category-add-btn">
+                    <span>+</span>
+                    Add New Category
+                </a>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for type, message in messages %}
+                    <div class="alert alert-{{ type }} category-alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Statistics -->
+
+
+
+            <div class="category-stats">
+
+                <div class="category-stat-card">
+                    <div class="category-stat-icon stat-blue">▦</div>
+                    <div>
+                        <span>Total Categories</span>
+                        <h3>{{ total_count }}</h3>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="category-stat-card">
+                    <div class="category-stat-icon stat-green">✓</div>
+                    <div>
+                        <span>Active Categories</span>
+                        <h3>{{ active_count }}</h3>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="category-stat-card">
+                    <div class="category-stat-icon stat-orange">◷</div>
+                    <div>
+                        <span>Inactive Categories</span>
+                        <h3>{{ inactive_count }}</h3>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+            </div>
+
+            <!-- Category List -->
+            <section class="category-card">
+
+                <div class="category-card-header">
+                    <div class="category-card-title">
+                        <div class="category-list-icon">▦</div>
+                        <div>
+                            <h5>Category List</h5>
+                            <p>View and manage all your product categories</p>
+                        </div>
+                    </div>
+
+                    <div class="category-total">
+                        <strong id="visibleCategoryCount">{{ categories|length }}</strong>
+                        <small>Categories</small>
+                    </div>
+                </div>
+
+                <!-- Database Search and Filters -->
+                <form method="GET" action="{{ url_for('categories.index') }}" class="category-toolbar">
+
+                    <div class="category-search">
+                        <span>⌕</span>
+                        <input type="search"
+                               name="search"
+                               value="{{ search }}"
+                               placeholder="Search category name or description...">
+                    </div>
+
+                    <select name="status" class="category-filter">
+                        <option value="all" {% if status == 'all' %}selected{% endif %}>All Status</option>
+                        <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+                    </select>
+
+                    <button type="submit" class="category-edit-btn">
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('categories.index') }}" class="category-deactivate-btn">
+                        Reset
+                    </a>
+
+                </form>
+
+                <!-- Table -->
+                <div class="table-responsive category-table-wrap">
+
+                    <table class="table category-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>CATEGORY NAME</th>
+                                <th>DESCRIPTION</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTableBody">
+
+                            {% for category in categories %}
+
+                            <tr class="category-row"
+                                data-search="{{ (category.name ~ ' ' ~ (category.description or ''))|lower }}"
+                                data-status="{{ 'active' if category.is_active else 'inactive' }}">
+
+                                <td class="category-number">
+                                    {{ loop.index }}
+                                </td>
+
+                                <td>
+                                    <div class="category-name-cell">
+                                        <div class="category-avatar">
+                                            {{ category.name[:1]|upper }}
+                                        </div>
+                                        <div>
+                                            <div class="category-name">
+                                                {{ category.name }}
+                                            </div>
+                                            <small class="category-id">
+                                                Category ID: {{ category.id }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td class="category-description">
+                                    {{ category.description or "No description provided" }}
+                                </td>
+
+                                <td>
+                                    {% if category.is_active %}
+                                        <span class="category-status status-active">
+                                            <span></span> Active
+                                        </span>
+                                    {% else %}
+                                        <span class="category-status status-inactive">
+                                            <span></span> Inactive
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="category-actions">
+
+                                        <a href="{{ url_for('categories.edit', category_id=category.id) }}"
+                                           class="category-edit-btn">
+                                            ✎ Edit
+                                        </a>
+
+                                        {% if category.is_active %}
+                                        <form method="POST"
+                                              action="{{ url_for('categories.delete', category_id=category.id) }}"
+                                              onsubmit="return confirm('Deactivate this category?');">
+
+                                            <input type="hidden" name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit" class="category-deactivate-btn">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                        {% endif %}
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" class="category-empty">
+                                    <div class="empty-category-icon">▦</div>
+                                    <h6>No Categories Found</h6>
+                                    <p>Add your first product category to get started.</p>
+                                    <a href="{{ url_for('categories.add') }}">Add Category</a>
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                    <div id="categoryNoResults" class="category-no-results" style="display:none;">
+                        <div>⌕</div>
+                        <h6>No matching categories</h6>
+                        <p>Try changing your search or status filter.</p>
+                    </div>
+
+                </div>
+
+                <div class="category-card-footer">
+                    <span>Showing <strong id="categoryShowing">{{ categories|length }}</strong> categories</span>
+                    <span>Category Management</span>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales & Business Management System</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+<style>
+/* Premium Dashboard KPI Cards */
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 150px;
+    border: 1px solid #edf1f7;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 20px 21px;
+    box-shadow: 0 5px 18px rgba(20, 42, 75, 0.055);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(20, 42, 75, 0.11);
+}
+
+.kpi-card::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    right: -38px;
+    top: -42px;
+    border-radius: 50%;
+    background: var(--kpi-soft);
+    opacity: .65;
+}
+
+.kpi-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 19px;
+}
+
+.kpi-label {
+    color: #758197;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: .15px;
+}
+
+.kpi-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--kpi-soft);
+    color: var(--kpi-color);
+}
+
+.kpi-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kpi-value {
+    position: relative;
+    z-index: 1;
+    color: #172b4d;
+    font-size: clamp(23px, 2vw, 29px);
+    font-weight: 750;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.kpi-sales {
+    --kpi-color: #2878e5;
+    --kpi-soft: #eaf2ff;
+}
+
+.kpi-purchases {
+    --kpi-color: #079bb5;
+    --kpi-soft: #e5f8fb;
+}
+
+.kpi-customers {
+    --kpi-color: #219b70;
+    --kpi-soft: #e8f7f0;
+}
+
+.kpi-products {
+    --kpi-color: #4776c7;
+    --kpi-soft: #edf2fc;
+}
+
+.kpi-expenses {
+    --kpi-color: #d58a24;
+    --kpi-soft: #fff5e6;
+}
+
+.kpi-lowstock {
+    --kpi-color: #dc7b36;
+    --kpi-soft: #fff0e7;
+}
+
+@media (max-width: 576px) {
+    .kpi-card {
+        min-height: 135px;
+        padding: 16px;
+    }
+
+    .kpi-top {
+        margin-bottom: 14px;
+    }
+
+    .kpi-value {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        {% include 'partials/sidebar.html' %}
+
+        <!-- Main Dashboard -->
+        <main class="col-md-10 main-content">
+
+            <!-- Header -->
+            <header class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h2 class="dashboard-title">Dashboard</h2>
+                    <p class="text-muted">
+                        Welcome to your business management system.
+                    </p>
+                </div>
+
+                <span class="badge bg-primary p-2">
+                    Admin Panel
+                </span>
+
+            </header>
+
+            <!-- Compact KPI Summary -->
+<section class="row g-3 dashboard-kpi-row mb-4">
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mini-kpi mini-sales">
+            <div class="mini-kpi-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>
+            </div>
+            <div>
+                <p>Total Sales</p>
+                <h4>{{ "%.2f"|format(dashboard.total_sales|float) }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mini-kpi mini-purchases">
+            <div class="mini-kpi-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 7h18l-2 13H5L3 7z"/><path d="M8 7l4-4 4 4"/></svg>
+            </div>
+            <div>
+                <p>Total Purchases</p>
+                <h4>{{ "%.2f"|format(dashboard.total_purchases|float) }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mini-kpi mini-customers">
+            <div class="mini-kpi-icon">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+            </div>
+            <div>
+                <p>Total Customers</p>
+                <h4>{{ dashboard.total_customers }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="mini-kpi mini-products">
+            <div class="mini-kpi-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 8v9l9 5 9-5V8"/></svg>
+            </div>
+            <div>
+                <p>Total Products</p>
+                <h4>{{ dashboard.total_products }}</h4>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Main Dashboard Analytics -->
+<section class="row g-3 mb-4">
+
+    <!-- Total Sales Feature Card -->
+    <div class="col-xl-3 col-lg-4">
+        <div class="sales-feature-card h-100">
+            <div class="feature-card-heading">
+                <span>Total Sales</span>
+                <span class="feature-status-dot"></span>
+            </div>
+
+            <p class="feature-caption">Completed sales revenue</p>
+
+            <h2 class="feature-sales-value">
+                {{ "%.2f"|format(dashboard.total_sales|float) }}
+            </h2>
+
+            <div class="sales-gauge-wrap">
+                <div class="sales-gauge">
+                    <div class="sales-gauge-inner">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 17l6-6 4 4 8-9"/>
+                            <path d="M15 6h6v6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-footer">
+                <span>Business overview</span>
+                <span>All-time</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secondary KPI Cards -->
+    <div class="col-xl-3 col-lg-4">
+        <div class="secondary-kpi-stack">
+
+            <div class="secondary-kpi-card expense-panel">
+                <div class="secondary-kpi-top">
+                    <div>
+                        <p>Total Expenses</p>
+                        <h3>{{ "%.2f"|format(dashboard.total_expenses|float) }}</h3>
+                    </div>
+                    <div class="secondary-kpi-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="M3 9h18m-13 5h4"/>
+                        </svg>
+                    </div>
+                </div>
+                <span class="secondary-kpi-note">Recorded business expenses</span>
+            </div>
+
+            <div class="secondary-kpi-card stock-panel">
+                <div class="secondary-kpi-top">
+                    <div>
+                        <p>Low Stock Products</p>
+                        <h3>{{ dashboard.low_stock_products }}</h3>
+                    </div>
+                    <div class="secondary-kpi-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3L2.8 19h18.4L12 3z"/>
+                            <path d="M12 9v4m0 3h.01"/>
+                        </svg>
+                    </div>
+                </div>
+                <span class="secondary-kpi-note">Products at or below reorder level</span>
+            </div>
+
+            <div class="secondary-kpi-card supplier-paid-panel">
+                <div class="secondary-kpi-top">
+                    <div>
+                        <p>Supplier Payments</p>
+                        <h3>{{ "%.2f"|format(dashboard.total_supplier_payments|float) }}</h3>
+                    </div>
+                    <div class="secondary-kpi-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v20m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            <path d="M7 5l-2 2 2 2m10 8l2 2-2 2"/>
+                        </svg>
+                    </div>
+                </div>
+                <span class="secondary-kpi-note">Total payments made to suppliers</span>
+            </div>
+
+            <div class="secondary-kpi-card supplier-due-panel">
+                <div class="secondary-kpi-top">
+                    <div>
+                        <p>Outstanding Payables</p>
+                        <h3>{{ "%.2f"|format(dashboard.outstanding_payables|float) }}</h3>
+                    </div>
+                    <div class="secondary-kpi-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+                    </div>
+                </div>
+                <span class="secondary-kpi-note">Remaining amount owed to suppliers</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Monthly Sales Chart -->
+    <div class="col-xl-6 col-lg-12">
+        <div class="analytics-card h-100">
+            <div class="analytics-heading">
+                <div>
+                    <h5>Sales Analytics</h5>
+                    <p>Monthly completed sales · Last 6 months</p>
+                </div>
+                <span class="analytics-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5m0 14h17"/>
+                        <path d="M8 15v-4m5 4V7m5 8V4"/>
+                    </svg>
+                </span>
+            </div>
+
+            <div class="sales-chart">
+                {% for item in monthly_sales %}
+                <div class="chart-column">
+                    <div class="chart-value">
+                        {% if item.total > 0 %}
+                            {{ "%.0f"|format(item.total) }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </div>
+                    <div class="chart-bar-area">
+                        <div
+                            class="chart-bar {% if item.total == 0 %}chart-bar-empty{% endif %}"
+                            style="height: {{ item.height }}%;"
+                            title="{{ item.label }}: {{ '%.2f'|format(item.total) }}"
+                        ></div>
+                    </div>
+                    <span class="chart-month">{{ item.label }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="chart-footer">
+                <span><i></i> Completed sales revenue</span>
+                <span>Actual database records</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Recent Transactions -->
+            <section class="card table-card shadow-sm p-4">
+
+                <h5 class="mb-3">Recent Transactions</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for sale in recent_sales %}
+                            <tr>
+                                <td>{{ sale.invoice_number }}</td>
+                                <td>{{ sale.customer.full_name if sale.customer else "Walk-in" }}</td>
+                                <td>{{ sale.sale_date.strftime("%d-%m-%Y") }}</td>
+                                <td>{{ "%.2f"|format(sale.total_amount|float) }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        {{ sale.payment_status|title }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    No transactions available yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    const sidebar = document.getElementById("dashboardSidebar");
+    const toggle = document.getElementById("sidebarToggle");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    if (!sidebar || !toggle || !overlay) return;
+
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+
+    function setDesktopState(collapsed) {
+        sidebar.classList.toggle("is-collapsed", collapsed);
+        toggle.setAttribute("aria-expanded", String(!collapsed));
+        toggle.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    }
+
+    function closeMobileSidebar() {
+        sidebar.classList.remove("mobile-open");
+        overlay.classList.remove("visible");
+        document.body.classList.remove("sidebar-mobile-open");
+    }
+
+    toggle.addEventListener("click", function () {
+        if (mobileQuery.matches) {
+            const opening = !sidebar.classList.contains("mobile-open");
+            sidebar.classList.toggle("mobile-open", opening);
+            overlay.classList.toggle("visible", opening);
+            document.body.classList.toggle("sidebar-mobile-open", opening);
+        } else {
+            const collapsed = !sidebar.classList.contains("is-collapsed");
+            setDesktopState(collapsed);
+        }
+    });
+
+    overlay.addEventListener("click", closeMobileSidebar);
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeMobileSidebar();
+    });
+
+    sidebar.querySelectorAll(".sidebar-nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (mobileQuery.matches) closeMobileSidebar();
+        });
+    });
+
+    mobileQuery.addEventListener("change", function () {
+        closeMobileSidebar();
+        setDesktopState(false);
+    });
+})();
+</script>
+</body>
+</html>

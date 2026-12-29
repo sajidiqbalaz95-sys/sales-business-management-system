@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ "Edit Supplier" if supplier else "Add Supplier" }} - Sales Manager</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{{ "Edit Supplier" if supplier else "Add New Supplier" }}</h2>
+
+            <a href="{{ url_for('suppliers.index') }}"
+               class="btn btn-secondary">
+                Back
+            </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('suppliers.edit', supplier_id=supplier.id) if supplier else url_for('suppliers.add') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Company Name *</label>
+
+                    <input type="text"
+                           name="company_name"
+                           class="form-control"
+                           maxlength="150"
+                           required
+                           value="{{ supplier.company_name if supplier else '' }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Contact Person</label>
+
+                    <input type="text"
+                           name="contact_person"
+                           class="form-control"
+                           maxlength="120"
+                           value="{{ supplier.contact_person if supplier else '' }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+
+                    <input type="tel"
+                           name="phone"
+                           class="form-control"
+                           maxlength="30"
+                           value="{{ supplier.phone if supplier else '' }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           maxlength="120"
+                           value="{{ supplier.email if supplier else '' }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">City</label>
+
+                    <input type="text"
+                           name="city"
+                           class="form-control"
+                           maxlength="80"
+                           value="{{ supplier.city if supplier else '' }}">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Opening Balance</label>
+
+                    <input type="number"
+                           name="opening_balance"
+                           class="form-control"
+                           min="0"
+                           step="0.01"
+                           required
+                           value="{{ supplier.opening_balance if supplier else '0.00' }}">
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label class="form-label">Address</label>
+
+                    <textarea name="address"
+                              class="form-control"
+                              rows="3">{{ supplier.address if supplier and supplier.address else '' }}</textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                {{ "Update Supplier" if supplier else "Save Supplier" }}
+            </button>
+
+            <a href="{{ url_for('suppliers.index') }}"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

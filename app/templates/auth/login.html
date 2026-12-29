@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In | Sales & Business Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #edf3ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1450px;
+            min-height: 780px;
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 45, 120, .16);
+        }
+
+        .welcome-panel {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #063477, #0759bd, #0875db);
+            color: white;
+            padding: 75px 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border: 55px solid rgba(65, 155, 255, .20);
+            border-radius: 50%;
+            top: -140px;
+            right: -100px;
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 30, 100, .20);
+            border-radius: 50%;
+            bottom: -260px;
+            right: -80px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-icon {
+            font-size: 75px;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .welcome-panel h1 {
+            font-size: clamp(38px, 4vw, 65px);
+            font-weight: 750;
+            margin-bottom: 18px;
+        }
+
+        .welcome-panel h2 {
+            font-size: clamp(25px, 3vw, 38px);
+            font-weight: 400;
+            line-height: 1.35;
+        }
+
+        .welcome-line {
+            width: 130px;
+            height: 5px;
+            background: #73d4ff;
+            margin: 30px 0;
+        }
+
+        .welcome-text {
+            font-size: 23px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .business-illustration {
+            margin-top: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            font-size: 65px;
+            color: #a8dfff;
+        }
+
+        .business-illustration i:nth-child(2) {
+            font-size: 85px;
+            color: white;
+        }
+
+        .login-panel {
+            background: #fff;
+            padding: 65px 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-icon {
+            width: 115px;
+            height: 115px;
+            background: #07377e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            margin: 0 auto 20px;
+        }
+
+        .login-heading {
+            text-align: center;
+            color: #092957;
+            font-size: 58px;
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #697999;
+            font-size: 20px;
+            margin-bottom: 35px;
+        }
+
+        .login-divider {
+            height: 2px;
+            background: #dce5ff;
+            margin-bottom: 32px;
+        }
+
+        .input-group-custom {
+            height: 68px;
+            border: 2px solid #d4defb;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            transition: .2s;
+        }
+
+        .input-group-custom:focus-within {
+            border-color: #1765d1;
+            box-shadow: 0 0 0 4px rgba(23, 101, 209, .08);
+        }
+
+        .input-group-custom i {
+            font-size: 24px;
+            color: #405b91;
+            width: 40px;
+        }
+
+        .input-group-custom input {
+            border: none;
+            outline: none;
+            box-shadow: none;
+            flex: 1;
+            min-width: 0;
+            font-size: 20px;
+            color: #172c50;
+            background: transparent;
+        }
+
+        .input-group-custom input::placeholder {
+            color: #8290af;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+            width: auto !important;
+            padding-left: 10px;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 8px 0 27px;
+            color: #142b52;
+            font-size: 16px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 21px;
+            height: 21px;
+            accent-color: #0752a8;
+        }
+
+        .forgot {
+            color: #0646a4;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .forgot:hover {
+            color: #0878dc;
+        }
+
+        .signin-btn {
+            width: 100%;
+            height: 72px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(100deg, #063779, #0752a8);
+            color: white;
+            font-size: 23px;
+            font-weight: 650;
+            transition: .2s;
+        }
+
+        .signin-btn:hover {
+            background: #0870ce;
+            transform: translateY(-2px);
+        }
+
+        .login-footer {
+            margin-top: 35px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #083a83;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .login-footer::before,
+        .login-footer::after {
+            content: "";
+            height: 2px;
+            background: #d7e1ff;
+            flex: 1;
+        }
+
+        @media(max-width: 900px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 45px 35px;
+                min-height: 350px;
+            }
+
+            .brand-icon {
+                font-size: 50px;
+                margin-bottom: 20px;
+            }
+
+            .business-illustration {
+                margin-top: 25px;
+                font-size: 40px;
+            }
+
+            .login-panel {
+                padding: 45px 30px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .welcome-panel {
+                padding: 35px 25px;
+            }
+
+            .login-panel {
+                padding: 35px 20px;
+            }
+
+            .login-heading {
+                font-size: 42px;
+            }
+
+            .login-icon {
+                width: 85px;
+                height: 85px;
+                font-size: 38px;
+            }
+
+            .login-subtitle {
+                font-size: 16px;
+            }
+
+            .input-group-custom input {
+                font-size: 16px;
+            }
+
+            .login-footer {
+                font-size: 13px;
+            }
+        }
+
+/* CENTER BLUE CIRCLE DESIGN */
+.login-wrapper {
+    position: relative;
+}
+
+
+
+@media(max-width: 900px) {
+
+}
+
+
+/* ORIGINAL LARGE CURVED BLUE DIVIDER */
+.login-wrapper {
+    position: relative;
+    isolation: isolate;
+}
+
+.welcome-panel {
+    position: relative;
+    z-index: 2;
+    border-radius: 0 48% 48% 0 / 0 50% 50% 0;
+    border-right: 9px solid #42a5ff;
+}
+
+.login-panel {
+    position: relative;
+    z-index: 1;
+}
+
+@media(max-width: 900px) {
+    .welcome-panel {
+        border-radius: 0;
+        border-right: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LEFT WELCOME PANEL -->
+    <section class="welcome-panel">
+        <div class="welcome-content">
+
+            <div class="brand-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+
+            <h1>Welcome Back!</h1>
+
+            <h2>
+                Sales & Business<br>
+                Management System
+            </h2>
+
+            <div class="welcome-line"></div>
+
+            <p class="welcome-text">
+                Manage Your Business,<br>
+                Grow Your Success
+            </p>
+
+            <div class="business-illustration">
+                <i class="fas fa-laptop"></i>
+                <i class="fas fa-chart-column"></i>
+                <i class="fas fa-boxes-stacked"></i>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- RIGHT LOGIN PANEL -->
+    <section class="login-panel">
+
+        <div class="login-icon">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <h1 class="login-heading">Sign In</h1>
+
+        <p class="login-subtitle">
+            Access your account to continue
+        </p>
+
+        <div class="login-divider"></div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- USERNAME -->
+            <div class="input-group-custom">
+                <i class="fas fa-user"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group-custom">
+                <i class="fas fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <i
+                    class="fas fa-eye-slash password-toggle"
+                    id="togglePassword"
+                    onclick="togglePasswordVisibility()"
+                    title="Show password"
+                ></i>
+            </div>
+
+            <!-- OPTIONS -->
+            <div class="login-options">
+
+                <label class="remember">
+                    <input type="checkbox" name="remember">
+                    <span>Remember Me</span>
+                </label>
+
+                <span class="text-muted small">Need help? Contact administrator</span>
+
+            </div>
+
+            <!-- SIGN IN -->
+            <button type="submit" class="signin-btn">
+                <i class="fas fa-sign-in-alt me-2"></i>
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            Sales & Business Management System
+        </div>
+
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function togglePasswordVisibility() {
+        const password = document.getElementById("password");
+        const icon = document.getElementById("togglePassword");
+
+        if (password.type === "password") {
+            password.type = "text";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        } else {
+            password.type = "password";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        }
+    }
+</script>
+
+</body>
+</html>

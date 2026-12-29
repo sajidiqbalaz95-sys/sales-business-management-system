@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Sales Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stat {
+            background: #f0f5fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .stat h3 {
+            color: #555;
+        }
+
+        .stat p {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 9px 16px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        a {
+            color: #1769aa;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Monthly Sales Report</h1>
+
+    <p><a href="{{ url_for('reports.index') }}">← Back to Reports</a></p>
+
+    <div class="card">
+        <form method="GET">
+            <label>Year:</label>
+            <input type="number" name="year"
+                   value="{{ year }}" min="2000" max="2100">
+
+            <label>Month:</label>
+            <input type="number" name="month"
+                   value="{{ month }}" min="1" max="12">
+
+            <button type="submit">Generate Report</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Monthly Summary</h2>
+
+        <div class="stat">
+            <h3>Total Invoices</h3>
+            <p>{{ report.total_invoices or 0 }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>Total Sales</h3>
+            <p>Rs. {{ "%.2f"|format(report.total_sales or 0) }}</p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

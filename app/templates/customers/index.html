@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Customers - Sales & Business Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .customer-filter-card {
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(20, 42, 75, .045);
+        }
+
+        .customer-table-card {
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .customer-table-card .table {
+            margin-bottom: 0;
+        }
+
+        .customer-table-card th {
+            white-space: nowrap;
+            color: #65738a;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 15px;
+        }
+
+        .customer-table-card td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .customer-count {
+            color: #778399;
+            font-size: 13px;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 7px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-fluid">
+    <div class="row">
+
+        {% include 'partials/sidebar.html' %}
+
+        <main class="col-md-10 content main-content">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Customer Management</h2>
+                    <p class="text-muted mb-0">Manage and track your business customers.</p>
+                </div>
+
+                <a href="{{ url_for('customers.add') }}" class="btn btn-primary px-4">
+                    + Add New Customer
+                </a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- FILTERS -->
+            <div class="customer-filter-card p-3 p-md-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold mb-0">Search & Filters</h6>
+                    <span class="customer-count">{{ customers|length }} result(s)</span>
+                </div>
+
+                <form method="GET" action="{{ url_for('customers.index') }}">
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-lg-7 col-md-6">
+                            <label class="filter-label">Search Customer</label>
+                            <input
+                                type="text"
+                                name="q"
+                                class="form-control"
+                                placeholder="Name, phone, email or city..."
+                                value="{{ search }}"
+                            >
+                        </div>
+
+                        <div class="col-lg-3 col-md-4">
+                            <label class="filter-label">Customer Status</label>
+                            <select name="status" class="form-select">
+                                <option value="all" {% if status == 'all' %}selected{% endif %}>All Customers</option>
+                                <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+                                <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="col-lg-2 col-md-2 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary flex-grow-1">
+                                Filter
+                            </button>
+                            <a href="{{ url_for('customers.index') }}" class="btn btn-outline-secondary">
+                                Reset
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <!-- CUSTOMER TABLE -->
+            <div class="customer-table-card shadow-sm">
+                <div class="p-3 p-md-4 border-bottom">
+                    <h5 class="fw-bold mb-1">Customer List</h5>
+                    <p class="text-muted small mb-0">Customer details and account information</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>City</th>
+                                <th>Opening Balance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for customer in customers %}
+                            <tr>
+                                <td>{{ customer.id }}</td>
+
+                                <td class="fw-semibold">
+                                    {{ customer.full_name }}
+                                </td>
+
+                                <td>{{ customer.phone or '-' }}</td>
+                                <td>{{ customer.email or '-' }}</td>
+                                <td>{{ customer.city or '-' }}</td>
+
+                                <td class="fw-semibold">
+                                    Rs. {{ "%.2f"|format(customer.opening_balance or 0) }}
+                                </td>
+
+                                <td>
+                                    {% if customer.is_active %}
+                                        <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a
+                                            href="{{ url_for('customers.edit', customer_id=customer.id) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            Edit
+                                        </a>
+
+                                        {% if customer.is_active %}
+                                            <form method="POST"
+                                                  action="{{ url_for('customers.deactivate', customer_id=customer.id) }}">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                    Deactivate
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <form method="POST"
+                                                  action="{{ url_for('customers.reactivate', customer_id=customer.id) }}">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button class="btn btn-sm btn-outline-success" type="submit">
+                                                    Reactivate
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-5">
+                                    <h6 class="fw-semibold">No customers found</h6>
+                                    <p class="mb-0 small">Try changing your search or filter.</p>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
